@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0b73c660949ec6e48a7a4f08f89a5a2f
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 435532
+  packageName: Rubys2DWorlds - Chibi Countryside Environment Pack (Free)
+  packageVersion: 1.0
+  assetPath: Assets/RubysGameStudio/Rubys2DWorlds/Chibi Style/Countryside Free/Demo/Runtime/Explorer Occlusion.shader
+  uploadId: 1064420

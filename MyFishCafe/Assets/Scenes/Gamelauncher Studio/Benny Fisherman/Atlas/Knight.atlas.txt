@@ -1,0 +1,46 @@
+Knight.png
+size:2048,2048
+filter:Linear,Linear
+Back
+bounds:2,1177,646,759
+Front
+bounds:1298,416,646,759
+Front - 1
+bounds:2,416,646,759
+Front - 2
+bounds:650,1177,646,759
+Front - 3
+bounds:650,416,646,759
+Front - 4
+bounds:1298,1177,646,759
+arm_L
+bounds:1946,1688,248,97
+offsets:11,9,259,106
+rotate:90
+arm_R
+bounds:1946,1598,46,88
+offsets:36,32,102,120
+body
+bounds:2,59,156,182
+offsets:7,9,169,198
+foot_R
+bounds:1946,1543,53,38
+offsets:0,0,53,40
+rotate:90
+head
+bounds:2,243,203,171
+offsets:61,0,312,215
+knee_R
+bounds:207,356,49,43
+leg_R
+bounds:160,177,43,64
+offsets:11,1,63,69
+shadow
+bounds:207,401,191,13
+offsets:1,1,193,15
+shoulder_L
+bounds:1994,1631,52,55
+offsets:9,4,77,70
+shoulder_R
+bounds:2,2,54,55
+offsets:8,4,77,70

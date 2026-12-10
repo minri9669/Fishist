@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fishist — Рыбалка и уютное кафе</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #14212b;
+            color: #f4f7f9;
+        }
+        header {
+            background: linear-gradient(135deg, #1f3b4d, #2c5e7a);
+            padding: 24px;
+            text-align: center;
+            border-bottom: 3px solid #f0b429;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #ffd166;
+            letter-spacing: 1px;
+        }
+        header p {
+            margin: 8px 0 0;
+            color: #d9e6ee;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .game-box {
+            background: #0d161d;
+            border: 2px solid #2c5e7a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        iframe {
+            width: 100%;
+            height: 620px;
+            border: none;
+            display: block;
+        }
+        .controls-bar {
+            padding: 12px 18px;
+            background: #192a36;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .card {
+            background: #1b2c38;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2e4a5e;
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #ffd166;
+            font-size: 20px;
+            border-bottom: 1px solid #2e4a5e;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #263d4d;
+        }
+        th {
+            color: #8ecae6;
+        }
+        .badge {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #2c5e7a;
+        }
+        @media (max-width: 800px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Fishist</h1>
+        <p>Лови рыбу в озере, жарь на печи, подавай гостям и обустраивай своё кафе!</p>
+    </header>
+
+    <div class="container">
+        <div class="game-box">
+            <div id="game-wrapper" style="position: relative; width: 100%; height: 620px; background: #0d161d;">
+                <iframe id="unity-frame" src="/game/index.html" allowfullscreen></iframe>
+                <div id="game-placeholder" style="display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                    <h2 style="color: #ffd166; margin-bottom: 10px;">Окно игры Fishist</h2>
+                    <p style="color: #9fb3c8; max-width: 500px; margin-bottom: 16px;">
+                        Сюда загрузится билд Unity WebGL из папки <b>game/</b>. В игре можно играть сразу или нажать <b>Esc</b> и ввести свой ник для сохранения в рейтинг.
+                    </p>
+                </div>
+            </div>
+            <div class="controls-bar">
+                <span>Управление: <b>WASD</b> — ходить | <b>Клик / E</b> — действие | <b>Q</b> — инвентарь | <b>B</b> — магазин | <b>Esc</b> — меню и сохранение</span>
+                <span id="db-status" style="color: #8ecae6; font-weight: bold;">Статус БД: проверка...</span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Рейтинг игроков</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ник игрока</th>
+                            <th>Золотые</th>
+                            <th>Улов</th>
+                            <th>Последняя рыба</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaders-body">
+                        <tr><td colspan="5">Загрузка рейтинга из БД...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Энциклопедия рыб и блюд</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Рыба</th>
+                            <th>Блюдо в кафе</th>
+                            <th>Редкость</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalog-body">
+                        <tr><td><b>Карась</b></td><td>Жареный карась</td><td><span class="badge">Обычная</span></td><td>2 зол.</td></tr>
+                        <tr><td><b>Окунь</b></td><td>Запечённый окунь</td><td><span class="badge">Редкая</span></td><td>4 зол.</td></tr>
+                        <tr><td><b>Форель</b></td><td>Стейк из форели</td><td><span class="badge">Эпическая</span></td><td>7 зол.</td></tr>
+                        <tr><td><b>Золотой карп</b></td><td>Царский карп</td><td><span class="badge">Легендарная</span></td><td>12 зол.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function checkFrame() {
+            try {
+                const res = await fetch('/game/index.html');
+                if (!res.ok) {
+                    document.getElementById('unity-frame').style.display = 'none';
+                    document.getElementById('game-placeholder').style.display = 'flex';
+                }
+            } catch (e) {
+                document.getElementById('unity-frame').style.display = 'none';
+                document.getElementById('game-placeholder').style.display = 'flex';
+            }
+        }
+
+        async function loadDatabase() {
+            try {
+                const res = await fetch('/api/data');
+                if (!res.ok) return;
+                const data = await res.json();
+                document.getElementById('db-status').textContent = 'Статус БД: ' + (data.db_type || 'Подключена');
+
+                const leadersBody = document.getElementById('leaders-body');
+                if (data.leaders.length === 0) {
+                    leadersBody.innerHTML = '<tr><td colspan="5">Рейтинг пока пуст. Нажми Esc в игре и введи ник!</td></tr>';
+                } else {
+                    leadersBody.innerHTML = data.leaders.map((p, index) => `
+                        <tr>
+                            <td><b>${index + 1}</b></td>
+                            <td><b>${p.nickname}</b></td>
+                            <td>${p.coins} зол.</td>
+                            <td>${p.fish_caught} шт.</td>
+                            <td>${p.last_fish || '—'}</td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (e) {
+                document.getElementById('db-status').textContent = 'Статус БД: сервер не запущен';
+            }
+        }
+
+        checkFrame();
+        loadDatabase();
+        setInterval(loadDatabase, 3000);
+    </script>
+</body>
+</html>

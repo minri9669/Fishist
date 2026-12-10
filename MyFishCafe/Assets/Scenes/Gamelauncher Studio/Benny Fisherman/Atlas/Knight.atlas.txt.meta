@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1b2f49a426c9887438daf012be4c61b6
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411464
+  packageName: Benny Fisherman Spine2d Character
+  packageVersion: 1.0.0.1
+  assetPath: Assets/Scenes/Gamelauncher Studio/Benny Fisherman/Atlas/Knight.atlas.txt
+  uploadId: 1005814

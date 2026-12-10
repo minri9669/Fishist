@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0005702476725ad45894a67c4ca4f16c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411464
+  packageName: Benny Fisherman Spine2d Character
+  packageVersion: 1.0.0.1
+  assetPath: Assets/Scenes/Gamelauncher Studio/Benny Fisherman/Animation/Benny Fisherman.controller
+  uploadId: 1005814
